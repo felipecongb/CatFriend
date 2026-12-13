@@ -1,0 +1,15 @@
+{
+  "title": "Aeres Little",
+  "format": "UDZO",
+  "icon": "dist/Aeres Little.app/Contents/Resources/Little.icns",
+  "background": ".build/install.png",
+  "icon-size": 108,
+  "window": {
+    "position": { "x": 190, "y": 150 },
+    "size": { "width": 640, "height": 382 }
+  },
+  "contents": [
+    { "x": 158, "y": 229, "type": "file", "path": "dist/Aeres Little.app" },
+    { "x": 482, "y": 229, "type": "link", "path": "/Applications", "name": "Applications" }
+  ]
+}

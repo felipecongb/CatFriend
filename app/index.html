@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f3">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Aeres Little · Painel do gato</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="ui.css">
+  <script src="mode.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="fur.js"></script>
+  <script defer src="plush.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <div id="flakes" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><canvas width="144" height="144" id="logo" aria-hidden="true"></canvas>Aeres Little</div>
+    <nav aria-label="Aplicativo">
+      <button data-modal="help" aria-label="Como usar" title="Como usar"><i data-icon="help"></i><span>Como usar</span></button>
+      <button class="primary" data-modal="download" id="getApp"><i data-icon="download"></i>Baixar app</button>
+    </nav>
+  </header>
+  <main>
+    <section class="stage" aria-label="Prévia do gatinho">
+      <div class="picture">
+        <div class="scribbles" aria-hidden="true">
+          <div class="pat-hint">Faça carinho!
+            <svg viewBox="0 0 98 70"><path d="M9 5 Q7 55 84 54 M72 43 L88 54 L74 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <svg class="twinkle group1" viewBox="0 0 87 94"><path d="M31 9 Q34 41 57 46 Q34 50 31 81 Q27 51 6 46 Q28 41 31 9Z" fill="#ffd08a"/><path d="M69 5 Q70 19 81 22 Q70 26 69 39 Q67 26 57 22 Q67 19 69 5Z" fill="#ffa93d"/></svg>
+          <svg class="twinkle group2" viewBox="0 0 87 94"><path d="M29 30 Q33 55 49 58 Q32 62 29 85 Q26 62 8 58 Q25 54 29 30Z" fill="#ffd08a"/><path d="M63 6 Q66 22 78 25 Q66 28 63 46 Q60 28 47 25 Q59 22 63 6Z" fill="#ffae3e"/></svg>
+        </div>
+        <canvas width="1280" height="1100" id="cat" role="img" aria-label="Gatinho animado. Segure na cabeça para fazer carinho ou toque nas teclas."></canvas>
+      </div>
+      <div class="try">
+        <span class="desktop-hint">Digite para testar</span><span class="mobile-hint">Toque para testar</span>
+        <div class="keycaps" aria-label="Teclas de teste"><button data-key="KeyA">A</button><button data-key="KeyS">S</button><button data-key="KeyD">D</button></div>
+        <span class="or">ou</span>
+        <span class="mouse-hint"><i data-icon="mouse"></i>mova o mouse</span>
+      </div>
+      <div class="reactions" role="group" aria-label="Testar reações">
+        <button data-demo="type" title="Testar uma sequência de teclas"><i data-icon="key"></i>Digitar</button>
+        <button data-demo="wave" title="Acenar e piscar"><i data-icon="wave"></i>Acenar</button>
+        <button data-demo="tickle" title="Fazer cócegas nos pezinhos"><i data-icon="paw"></i>Cócegas</button>
+        <button data-demo="knead" title="Amassar pãozinho com as duas patinhas"><i data-icon="bread"></i>Amassar</button>
+        <button data-demo="wash" title="Lamber a patinha e lavar o rosto"><i data-icon="wash"></i>Banho</button>
+        <button data-demo="stretch" title="Bocejar e se espreguiçar"><i data-icon="stretch"></i>Alongar</button>
+        <button data-demo="nap" title="Dormir ou acordar"><i data-icon="moon"></i><span>Dormir</span></button>
+      </div>
+    </section>
+    <aside class="panel" aria-labelledby="customize">
+      <div class="line heading">
+        <h1 id="customize">Painel do gato</h1>
+        <div class="actions">
+          <span class="saved" role="status" aria-live="polite"></span>
+          <button id="shuffle" aria-label="Combinação aleatória" title="Combinação aleatória"><i data-icon="dice"></i></button>
+          <button id="restore" aria-label="Restaurar visual" title="Restaurar visual"><i data-icon="reset"></i></button>
+          <button id="resetMotion" aria-label="Restaurar movimento" title="Restaurar movimento"><i data-icon="reset"></i></button>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Personalizar o gatinho">
+        <button role="tab" id="tab-look" aria-controls="look"><i data-icon="palette"></i>Aparência</button>
+        <button role="tab" id="tab-motion" aria-controls="motion"><i data-icon="motion"></i>Movimento</button>
+        <button role="tab" id="tab-settings" aria-controls="settings"><i data-icon="gear"></i>Ajustes</button>
+      </div>
+      <section id="motion" class="tab-pane" role="tabpanel" aria-labelledby="tab-motion">
+        <div class="line label"><h2>Personalidade</h2><span id="customMood" hidden>Personalizada</span></div>
+        <div class="moods" role="group" aria-label="Personalidade">
+          <button data-mood="0"><canvas width="180" height="130"></canvas>Tranquilo</button>
+          <button data-mood="1"><canvas width="180" height="130"></canvas>Curioso</button>
+          <button data-mood="2"><canvas width="180" height="130"></canvas>Brincalhão</button>
+        </div>
+        <div class="motion-sliders">
+          <label class="slider"><span>Ritmo</span><output id="tempoValue"></output>
+            <input data-setting="tempo" aria-label="Ritmo" type="range" min="60" max="150" step="1">
+          </label>
+          <label class="slider"><span>Altura das patinhas</span><output id="liftValue"></output>
+            <input data-setting="lift" aria-label="Altura das patinhas" type="range" min="0" max="100" step="1">
+          </label>
+          <label class="slider"><span>Força dos chutinhos</span><output id="kickValue"></output>
+            <input data-setting="kick" aria-label="Força dos chutinhos" type="range" min="0" max="100" step="1">
+          </label>
+          <label class="slider"><span>Balanço da cauda</span><output id="swingValue"></output>
+            <input data-setting="swing" aria-label="Balanço da cauda" type="range" min="0" max="100" step="1">
+          </label>
+        </div>
+        <label class="option">Gestos espontâneos<input type="checkbox" data-setting="idleMoves"></label>
+        <label class="option">Seguir o ponteiro<input type="checkbox" data-setting="follow"></label>
+        <label class="option">Soneca após<select data-setting="idle"><option value="10">10 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="0">Nunca</option></select></label>
+      </section>
+      <section id="look" class="tab-pane" role="tabpanel" aria-labelledby="tab-look" hidden>
+      <div class="line label"><h2>Pelagem</h2><span id="breed"></span></div>
+      <div id="coats" class="choices" role="group" aria-label="Escolher pelagem"></div>
+      <div class="line label"><h2>Acessórios</h2><span id="active-extras"></span><button id="clear">Limpar</button></div>
+      <div id="extras" class="choices" role="group" aria-label="Escolher acessórios"></div>
+      <button class="line editor" id="editColors"><i data-icon="palette"></i>Cores e pelúcias<span id="chips"></span><i data-icon="right"></i></button>
+      </section>
+      <section id="settings" class="tab-pane" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="option native-only"><div><b>Reagir em outros aplicativos</b><p>Usa a posição das teclas e os botões do mouse para animar o gato. Não guarda o que você digita.</p><small id="permission"></small></div><input type="checkbox" data-setting="input" aria-label="Reagir em outros aplicativos"></div>
+      <label class="option">Estilo<select data-setting="style"><option value="plush">Pelúcia</option><option value="classic">Clássico</option><option value="illustrated">Ilustrado</option></select></label>
+      <label class="option">Textura de pelos<input type="checkbox" data-setting="texture"></label>
+      <label class="option"><span>Modo privado<small>Move as patas sem indicar as teclas. <kbd class="native-only privacy-key"></kbd></small></span><input type="checkbox" data-setting="privacy"></label>
+      <label class="option">Mostrar a tecla pressionada<input type="checkbox" data-setting="keyHints"></label>
+      <label class="option">Fluidez<select data-setting="quality"><option value="auto">Automática</option><option value="smooth">Fluida</option><option value="eco">Econômica</option></select></label>
+      <div class="desktop-options">
+        <h3>Área de trabalho</h3>
+        <p class="web-only">No app para Mac ou Windows, ajuste o tamanho, a opacidade, o fundo verde para transmissão e o bloqueio de cliques.</p>
+        <button class="primary wide web-only" data-modal="download"><i data-icon="download"></i>Baixar app</button>
+        <label class="option native-only">Tamanho<select data-setting="size"><option value="mini">Mini</option><option value="small">Pequeno</option><option value="normal">Médio</option><option value="large">Grande</option></select></label>
+        <label class="option native-only">Opacidade <output id="opacity"></output><input type="range" min="20" max="100" step="5" data-setting="opacity"></label>
+        <label class="option native-only"><span>Deixar cliques passar <small>Desbloqueie pelo ícone do app ou com <kbd class="lock-key"></kbd>.</small></span><input type="checkbox" data-setting="locked"></label>
+        <label class="option native-only">Fundo verde para transmissão<input type="checkbox" data-setting="green"></label>
+        <button class="outline wide native-only" id="center"><i data-icon="move"></i>Trazer gato para a tela principal</button>
+      </div>
+    </section>
+      <section id="colors" class="tab-pane" aria-label="Cores e pelúcias" hidden>
+      <button id="back-look" class="back"><i data-icon="right"></i>Voltar à aparência</button>
+      <h3>Pelúcias</h3>
+      <div id="plushLooks" role="group" aria-label="Pelúcias"></div>
+      <div class="line"><h3>Gatinho</h3><button class="text-btn" id="resetColors">Cores originais</button></div>
+      <div id="furColors" class="colors"></div>
+      <h3>Teclado e mouse</h3>
+      <div id="deskColors" class="colors"></div>
+      <div id="presets"></div>
+      <h3>Meus visuais</h3>
+      <form id="save"><input id="name" type="text" maxlength="30" placeholder="Nome do visual" aria-label="Nome do visual" required autocomplete="off"><button class="primary" type="submit">Salvar</button></form>
+      <div id="profiles"></div>
+    </section>
+    </aside>
+  </main>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="line top"><h2 id="dialog-title"></h2><button id="close" class="circle" aria-label="Fechar"><i data-icon="x"></i></button></div>
+    <section id="help" hidden>
+      <div class="instructions">
+        <div><i data-icon="key"></i><div><b>Digite ou toque nas teclas</b><p>Cada pata cuida de um lado do teclado. Segure duas teclas para ver as duas juntas.</p></div></div>
+        <div><i data-icon="mouse"></i><div><b>Mexa o mouse</b><p>Chegue perto dos olhos, clique ou role a página. Repare na rodinha do mouse do gatinho.</p></div></div>
+        <div><i data-icon="heart"></i><div><b>Faça carinho</b><p>Mantenha o dedo ou o botão do mouse na cabeça dele. Ele se inclina na sua direção.</p></div></div>
+        <div><i data-icon="moon"></i><div><b>Hora da soneca</b><p>Depois de um tempo parado, ele se distrai e adormece. Mova o mouse ou digite para acordá-lo.</p></div></div>
+        <div><i data-icon="paw"></i><div><b>Descubra as reações</b><p>Toque num pezinho para fazer cócegas ou na ponta da cauda para ele acenar. Digite depressa e veja as perninhas se mexerem.</p></div></div>
+        <div><i data-icon="bread"></i><div><b>Amassar pãozinho e tomar banho</b><p>No painel, use Amassar e Banho. Na mesa, toque na pata da frente à direita da tela para ele amassar pãozinho ou na da esquerda para ele lavar o rosto.</p></div></div>
+        <div class="native-only"><i data-icon="move"></i><div><b>Na sua mesa</b><p>Arraste pelo corpo ou teclado. Clique com o botão direito no gato ou use o ícone na barra do sistema para abrir o painel. No Mac, também vale um clique duplo no corpo.</p></div></div>
+      </div>
+      <button class="primary wide" id="nap"><i data-icon="moon"></i>Testar soneca</button>
+    </section>
+    <section id="download" hidden>
+      <p>Leve o seu gatinho para a área de trabalho. Ele pode ficar por cima das janelas enquanto você usa outros aplicativos.</p>
+      <a class="platform" id="mac" href="../dist/Aeres-Little-macOS.zip" download><i data-icon="apple"></i><span>macOS<small>Apple Silicon e Intel · macOS 13+</small></span><i data-icon="download"></i></a>
+      <a class="platform" id="win" href="../dist/Aeres-Little-Windows.zip" download><i data-icon="windows"></i><span>Windows<small>Windows 10 e 11 · 64 bits · WebView2</small></span><i data-icon="download"></i></a>
+      <p>Extraia o ZIP e abra <b>Aeres Little</b>. Para acompanhar outros apps, ative essa opção em Ajustes. No Mac, permita a Monitoração de Entrada se o sistema solicitar.</p>
+      <small>Builds locais, sem certificado de distribuição. O sistema pode exibir um aviso ao abrir.</small>
+    </section>
+  </dialog>
+</body>
+</html>
