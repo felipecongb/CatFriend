@@ -7,7 +7,7 @@ require('../app/model.js')
 require('../app/fur.js')
 require('../app/plush.js')
 require('../app/draw.js')
-const {settings,keys,keyFor,keyCenter,coats,extras,toggle,painter,Motion}=Little
+const {settings,keys,keyFor,keyCenter,coats,extras,toggle,painter,Motion}=CatFriend
 function advance(m,s,frames){
   for(let i=0;i<frames;i++)m.update(m.t+1/60,s)
 }
@@ -115,7 +115,7 @@ test('Previous illustrated settings gain the new surface without losing the sele
   assert.deepEqual(s.extras,['bow','hat'])
 })
 test('Plush presets and their accessories survive saving, selecting and replacing headwear',()=>{
-  const {plushColors,look}=Little
+  const {plushColors,look}=CatFriend
   assert.deepEqual(plushColors.map(p=>p.extras[0]),['phones','sprout','pocket','scarf'])
   for(const p of plushColors){
     const current=settings({...p,base:'#123abc'})
@@ -136,7 +136,7 @@ test('Orange plush silhouette has lit fur instead of a dark perimeter',()=>{
   for(const i of [...xs.slice(0,4),...xs.slice(-4)])assert(scan[i*4]>120)
 })
 test('Personality and independent settings are bounded and survive reload',()=>{
-  for(const mood of Little.moods){
+  for(const mood of CatFriend.moods){
     const saved=settings(JSON.parse(JSON.stringify(settings(mood))))
     for(const key of ['lift','kick','tempo','swing','idleMoves'])assert.equal(saved[key],mood[key])
   }

@@ -1,6 +1,6 @@
 // Shared articulated illustration, drawn in a 640 × 550 coordinate space.
 ;(() => {
-  const {coats,keyCenter,keys,clamp}=Little
+  const {coats,keyCenter,keys,clamp}=CatFriend
   const ink='#402a25',red='#eb493b',ruby='#b92d31',gold='#ffbf36',milk='#fff9ec'
   const TAU=Math.PI*2, sin=Math.sin, cos=Math.cos
   function tint(hex,amount){
@@ -14,7 +14,7 @@
     c.lineJoin='round';c.lineCap='round'
     let textured=false
     function hairs(kind,x,y,w,h,opacity=1){
-      if(textured)Little.fur(c,kind,x,y,w,h,opacity)
+      if(textured)CatFriend.fur(c,kind,x,y,w,h,opacity)
     }
     function roundFur(x,y,w,h){
       if(!textured)return
@@ -557,7 +557,7 @@
       textured=s.texture
       if(s.style==='classic')return classic(s,m,desktop)
       const skin={...s,pattern:coats[s.coat].pattern},t=m.t, has=id=>s.extras.includes(id)
-      if(s.style==='plush')return Little.plush.render(c,skin,m,desktop,flurries,star)
+      if(s.style==='plush')return CatFriend.plush.render(c,skin,m,desktop,flurries,star)
       const breath=m.breath
       const change=clamp((t-m.change)/.45),jump=sin(Math.PI*change)
       const reach=m.lean
@@ -652,13 +652,13 @@
       p.box(2,2,96,96,23,g)
       p.oval(50,84,31,4,'#9c5f302f')
     }
-    if(kind==='preset') p.group(50,54,.258,.258,0,()=>Little.plush.mini(c,{...coats[id],...s}))
-    else if(kind==='item') p.group(50,50,1.12,1.12,0,()=>Little.plush.sample(c,id))
+    if(kind==='preset') p.group(50,54,.258,.258,0,()=>CatFriend.plush.mini(c,{...coats[id],...s}))
+    else if(kind==='item') p.group(50,50,1.12,1.12,0,()=>CatFriend.plush.sample(c,id))
     else {
       const f=kind==='icon'?.305:.336
-      p.group(50,55,f,f,0,()=>Little.plush.portrait(c,{...coats[id],...s,texture:kind==='icon'},null,kind!=='icon'))
+      p.group(50,55,f,f,0,()=>CatFriend.plush.portrait(c,{...coats[id],...s,texture:kind==='icon'},null,kind!=='icon'))
     }
     c.restore()
   }
-  Object.assign(Little,{painter,thumbnail})
+  Object.assign(CatFriend,{painter,thumbnail})
 })()

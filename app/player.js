@@ -1,11 +1,13 @@
 ;(() => {
   const {native,pet,post}=Host
-  const {settings,Motion,painter,keyCenter,keys}=Little
+  const {settings,Motion,painter,keyCenter,keys}=CatFriend
   const canvas=document.querySelector('#cat'), c=canvas.getContext('2d')
   const now=()=>performance.now()/1000
   const m=new Motion()
   let config
-  try { if(!native) config=JSON.parse(localStorage.getItem('little.appearance')) } catch {}
+  try {
+    if(!native) config=JSON.parse(localStorage.getItem('catfriend.appearance')??localStorage.getItem('little.appearance'))
+  } catch {}
   const s=settings(config)
   m.idleSince=now()
   let draw=painter(c), lastFrame=-1, changed=true
@@ -20,14 +22,14 @@
     Object.assign(s,settings(next))
     if(pet)document.body.style.background=s.green?'#00ff00':'transparent'
     changed=true
-    Little.renderUI?.()
+    CatFriend.renderUI?.()
   }
   function save(change,animate=false) {
     apply({...s,...change})
     if(animate)m.change=now()
     if(native)post('save',s)
-    else try{localStorage.setItem('little.appearance',JSON.stringify(s))}catch{toast('O navegador não permitiu salvar o visual.');return}
-    Little.didSave?.()
+    else try{localStorage.setItem('catfriend.appearance',JSON.stringify(s))}catch{toast('O navegador não permitiu salvar o visual.');return}
+    CatFriend.didSave?.()
   }
   function resize(){
     const scale=Math.max(.15,Math.min(2.5,canvas.clientWidth/640*(window.devicePixelRatio||1)))
@@ -57,9 +59,9 @@
     c.clearRect(0,0,640,550)
     draw.scene(s,m,pet)
     if(!pet){
-      Little.updateActions?.(m)
+      CatFriend.updateActions?.(m)
       for(const el of document.querySelectorAll('[data-key]')){
-        el.classList.toggle('down',!s.privacy&&m.lit.has(Little.keyFor(el.dataset.key)))
+        el.classList.toggle('down',!s.privacy&&m.lit.has(CatFriend.keyFor(el.dataset.key)))
       }
     }
   }
@@ -151,13 +153,13 @@
   window.addEventListener('lostpointercapture',e=>{if(tapped.has(e.pointerId))release(e)})
   window.addEventListener('blur',()=>{if(!pet){tapped.clear();m.clear()}})
   canvas.addEventListener('dblclick',e=>{
-    if(pet&&window.webkit?.messageHandlers?.little){
+    if(pet&&window.webkit?.messageHandlers?.catfriend){
       e.preventDefault();post('dragEnd');post('panel')
     }
   })
   window.addEventListener('contextmenu',e=>{
     if(pet){e.preventDefault();post('menu')}
-    else if(e.target===canvas){e.preventDefault();Little.openPanel('settings')}
+    else if(e.target===canvas){e.preventDefault();CatFriend.openPanel('settings')}
   })
   window.addEventListener('keydown',e=>{
     if(pet||e.target.closest('dialog,input,select,textarea,[contenteditable]'))return
@@ -179,8 +181,8 @@
       case 'clear':m.clear();break
       case 'nap':nap();break
       case 'permission':document.querySelector('#permission').textContent=v;break
-      case 'settings':Little.openPanel?.('settings');break
-      case 'motion':Little.openPanel?.('motion');break
+      case 'settings':CatFriend.openPanel?.('settings');break
+      case 'motion':CatFriend.openPanel?.('motion');break
       case 'pause':
         if(paused===v)break
         paused=v;m.clear();m.touch(now())
@@ -189,7 +191,7 @@
     }
   }
   if(native)window.chrome?.webview?.addEventListener('message',e=>Host.receive(e.data[0],e.data[1]))
-  Object.assign(Little,{s,m,save,toast,nap,perform,apply})
+  Object.assign(CatFriend,{s,m,save,toast,nap,perform,apply})
   frame()
   if(pet){
     const visibility=()=>post('visibility',document.hidden)

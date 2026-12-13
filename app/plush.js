@@ -1,7 +1,7 @@
 // Small, locally lit plush surfaces. Build a relief from each part's alpha mask,
 // then shade and comb its fibres once. The cached parts move with the skeleton.
 ;(() => {
-  const {clamp,coats,keys,keyCenter}=Little
+  const {clamp,coats,keys,keyCenter}=CatFriend
   const {PI,sin,cos,min,max,sqrt,abs}=Math
   const cache=new Map()
   let used=0
@@ -443,7 +443,7 @@
       const u=(j+.5)/n
       const lag=t-1.7*u
       const flick=(sin(lag)*.24+sin(lag*2.1+.5)*.11+sin(lag*.48)*.13)*swing
-      const bend=Little.clamp(u*1.93),tip=Little.clamp((u-.62)/.38)
+      const bend=CatFriend.clamp(u*1.93),tip=CatFriend.clamp((u-.62)/.38)
       const angle=.55-1.96*bend*bend*(3-2*bend)+.71*tip*tip*(3-2*tip)
       const resting=.41-.83*u+.34*sin(2*PI*u)
       const lift=m.weight*.55-m.giggle*.16+m.bow*.15
@@ -727,5 +727,5 @@
     if(has('scarf'))local(c,0,93,0,.83,.62,()=>scarf(c,s))
     if(has('pocket'))local(c,0,88,0,.68,.65,()=>pocket(c,true))
   }
-  Little.plush={render,portrait,sample,mini}
+  CatFriend.plush={render,portrait,sample,mini}
 })()

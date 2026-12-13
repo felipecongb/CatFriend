@@ -24,8 +24,8 @@ for(const scale of [1,2]){
   c.strokeStyle=c.fillStyle
   c.lineWidth=1.9
   c.font='900 40px Nunito, sans-serif'
-  c.strokeText('Aeres Little',43,68)
-  c.fillText('Aeres Little',43,68)
+  c.strokeText('CatFriend',43,68)
+  c.fillText('CatFriend',43,68)
   c.fillStyle='#6e4833'
   c.font='700 18px Nunito, sans-serif'
   c.fillText('Arraste o gatinho para Aplicativos.',45,104)
@@ -33,7 +33,7 @@ for(const scale of [1,2]){
   c.translate(508,103)
   c.rotate(.10)
   c.scale(.62,.62)
-  Little.plush.portrait(c,{...Little.coats[0],texture:true},null)
+  CatFriend.plush.portrait(c,{...CatFriend.coats[0],texture:true},null)
   c.restore()
   c.fillStyle='#fffdfa'
   c.beginPath()

@@ -17,9 +17,9 @@ using Drawing=System.Drawing;
 
 internal sealed class Companion : Application
 {
-    const string Name = "Aeres Little";
+    const string Name = "CatFriend";
     readonly string assets=Path.Combine(AppContext.BaseDirectory,"app");
-    readonly string storage=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Aeres Little");
+    readonly string storage=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Name);
     readonly Window pet=new() {
         Title=Name+" – Gato", WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,AllowsTransparency=true,
         Background=Media.Brushes.Transparent,Topmost=true,ShowInTaskbar=false,ShowActivated=false
@@ -46,7 +46,7 @@ internal sealed class Companion : Application
     bool Enabled(string k)=>prefs[k]?.GetValue<bool>()??false;
     [STAThread]
     public static void Main(){
-        using var mutex=new Mutex(true,"Local\\Aeres.Little.User",out var owner);
+        using var mutex=new Mutex(true,"Local\\CatFriend.User",out var owner);
         if(!owner)return;
         new Companion(){ShutdownMode=ShutdownMode.OnExplicitShutdown}.Run();
     }
@@ -54,9 +54,14 @@ internal sealed class Companion : Application
         base.OnStartup(e);
         try {
             Directory.CreateDirectory(storage);
-            if(File.Exists(Preferences)) {
-                try { prefs=JsonNode.Parse(File.ReadAllText(Preferences))?.AsObject()??new(); }
-                catch (JsonException){ prefs=new(); }
+            // Import only preferences and position from the previous app. Never enable input on migration.
+            var previous=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Aeres Little");
+            var firstLaunch=!File.Exists(Preferences);
+            var config=firstLaunch?Path.Combine(previous,"appearance.json"):Preferences;
+            if(File.Exists(config)) {
+                try { prefs=JsonNode.Parse(File.ReadAllText(config))?.AsObject()??new(); }
+                catch (Exception ex) when(ex is IOException or JsonException or UnauthorizedAccessException or InvalidOperationException){ prefs=new(); }
+                if(firstLaunch)prefs["input"]=false;
             }
             positions=JsonSerializer.Deserialize<int[][]>(File.ReadAllText(Path.Combine(assets,"positions.json")))??Array.Empty<int[]>();
             panel.Closing+=(_,ev)=>{if(!quitting){ev.Cancel=true;ShowCat();}};
@@ -69,14 +74,18 @@ internal sealed class Companion : Application
             RegisterHotKey(handle,2,0x4003,0x50);
             SyncSize();
             Corner();
-            if(File.Exists(Origin)){
+            var position=firstLaunch&&!File.Exists(Origin)?Path.Combine(previous,"position.json"):Origin;
+            if(File.Exists(position)){
                 try{
-                    var xy=JsonSerializer.Deserialize<double[]>(File.ReadAllText(Origin));
-                    if(xy?.Length==2){pet.Left=xy[0];pet.Top=xy[1];Constrain();}
-                }catch(JsonException){}
+                    var xy=JsonSerializer.Deserialize<double[]>(File.ReadAllText(position));
+                    if(xy?.Length==2&&double.IsFinite(xy[0])&&double.IsFinite(xy[1])){
+                        pet.Left=xy[0];pet.Top=xy[1];Constrain();
+                        if(firstLaunch)Remember();
+                    }
+                }catch(Exception ex) when(ex is IOException or JsonException or UnauthorizedAccessException){}
             }
             tray.Text=Name;
-            tray.Icon=new Drawing.Icon(Path.Combine(assets,"little.ico"));
+            tray.Icon=new Drawing.Icon(Path.Combine(assets,"catfriend.ico"));
             tray.ContextMenuStrip=menu;
             tray.DoubleClick+=(_,_)=>ShowControls();
             menu.Opening+=(_,ev)=>{RefreshMenu();ev.Cancel=false;};
@@ -92,7 +101,7 @@ internal sealed class Companion : Application
             await Init(controls,"panel",env);
             Apply();
         } catch (Exception ex) {
-            MessageBox.Show("O Aeres Little não pôde iniciar. Verifique a instalação do Microsoft Edge WebView2 e a pasta app.\n\n"+ex.Message,Name);
+            MessageBox.Show("O CatFriend não pôde iniciar. Verifique a instalação do Microsoft Edge WebView2 e a pasta app.\n\n"+ex.Message,Name);
             Quit();
         }
     }
@@ -155,7 +164,7 @@ internal sealed class Companion : Application
         Add("Modo privado    Ctrl+Alt+P",()=>Toggle("privacy"),Enabled("privacy"));
         Add("Passar cliques    Ctrl+Alt+L",()=>Toggle("locked"),Enabled("locked"));
         menu.Items.Add(new Forms.ToolStripSeparator());
-        Add("Encerrar Aeres Little",Quit);
+        Add("Encerrar CatFriend",Quit);
     }
     void Toggle(string name){prefs[name]=!Enabled(name);Apply();}
     void Apply(){

@@ -7,7 +7,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/ja
 const port=Number(process.env.PORT||5173)
 createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname
-  const download=/^\/dist\/Aeres-Little-(macOS|Windows)\.zip$/.test(pathname)
+  const download=/^\/dist\/CatFriend-(macOS|Windows)\.zip$/.test(pathname)
   const name=pathname==='/'?'/index.html':pathname
   const file=path.join(root,download?'':'app',name)
   const ext=path.extname(file)
@@ -16,4 +16,4 @@ createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':types[ext],'Content-Length':size,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff',...(download?{'Content-Disposition':'attachment; filename="'+path.basename(file)+'"'}:{})})
   if(req.method==='HEAD')res.end()
   else createReadStream(file).pipe(res)
-}).listen(port,'127.0.0.1',()=>console.log('Aeres Little · http://127.0.0.1:'+port))
+}).listen(port,'127.0.0.1',()=>console.log('CatFriend · http://127.0.0.1:'+port))

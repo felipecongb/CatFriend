@@ -10,13 +10,13 @@ if(process.platform==='darwin'){
 }else if(process.platform==='win32'){
   run('node',['scripts/art.mjs'])
   run('node',['scripts/positions.mjs'])
-  run('dotnet',['publish','native/windows/Little.csproj','-c','Release','-r','win-x64','--self-contained','-o','dist/Aeres Little Windows'])
+  run('dotnet',['publish','native/windows/CatFriend.csproj','-c','Release','-r','win-x64','--self-contained','-o','dist/CatFriend Windows'])
   const packages=process.env.NUGET_PACKAGES||join(process.env.USERPROFILE,'.nuget','packages')
-  cpSync('LICENSE',join('dist','Aeres Little Windows','LICENSE.txt'))
+  cpSync('LICENSE',join('dist','CatFriend Windows','LICENSE.txt'))
   for(const file of ['LICENSE.txt','NOTICE.txt']){
-    cpSync(join(packages,'microsoft.web.webview2','1.0.4370.26',file),join('dist','Aeres Little Windows','WebView2-'+file))
+    cpSync(join(packages,'microsoft.web.webview2','1.0.4370.26',file),join('dist','CatFriend Windows','WebView2-'+file))
   }
-  run('powershell.exe',['-NoProfile','-Command',"Compress-Archive -Path 'dist/Aeres Little Windows' -DestinationPath 'dist/Aeres-Little-Windows.zip' -Force"])
+  run('powershell.exe',['-NoProfile','-Command',"Compress-Archive -Path 'dist/CatFriend Windows' -DestinationPath 'dist/CatFriend-Windows.zip' -Force"])
 }else{
   run('node',['scripts/art.mjs'])
   run('node',['scripts/positions.mjs'])

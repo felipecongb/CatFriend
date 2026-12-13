@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleDisplayName</key><string>Aeres Little</string>
-<key>CFBundleExecutable</key><string>Little</string>
-<key>CFBundleName</key><string>Aeres Little</string>
-<key>CFBundleIconFile</key><string>Little.icns</string>
-<key>CFBundleIdentifier</key><string>com.aeres.little</string>
+<key>CFBundleDisplayName</key><string>CatFriend</string>
+<key>CFBundleExecutable</key><string>CatFriend</string>
+<key>CFBundleName</key><string>CatFriend</string>
+<key>CFBundleIconFile</key><string>CatFriend.icns</string>
+<key>CFBundleIdentifier</key><string>com.felipecongb.catfriend</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.3.0</string>
-<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.4.0</string>
+<key>CFBundleVersion</key><string>5</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>LSUIElement</key><true/>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
-<key>NSInputMonitoringUsageDescription</key><string>O Aeres Little usa as posições das teclas para mover as patas. Não salva texto nem histórico.</string>
+<key>NSInputMonitoringUsageDescription</key><string>O CatFriend usa as posições das teclas para mover as patas. Não salva texto nem histórico.</string>
 </dict></plist>

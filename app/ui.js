@@ -1,7 +1,7 @@
 ;(() => {
   if(Host.pet)return
   const {native,post}=Host
-  const {s,m,coats,extras,defaultLook,colorKeys,look,presets,thumbnail,save,toast}=Little
+  const {s,m,coats,extras,defaultLook,colorKeys,look,presets,thumbnail,save,toast}=CatFriend
   const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q))
   const icons={
     bread:'<path d="M4 19.5C.5 18 1 12 6 7s11.5-6 15-2.6c3.5 3.5-1 12.4-8 15.2-3.5 1.4-6.4 1.3-9-.1ZM5 8.5q3-1 4.6 2.8M9.1 5q3.5-.3 4.7 3.4m.1-5.3q3.2.3 4 3.3" stroke-width="1.8"/>',
@@ -29,7 +29,7 @@
     hide:'<path d="m5 9 7 7 7-7"/>'
   }
   const svg=name=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>'
-  const shortcut=window.webkit?.messageHandlers?.little?'⌘ ⌥ ':'Ctrl + Alt + '
+  const shortcut=window.webkit?.messageHandlers?.catfriend?'⌘ ⌥ ':'Ctrl + Alt + '
   $('.privacy-key').textContent=shortcut+'P'
   $('.lock-key').textContent=shortcut+'L'
   if(native){
@@ -67,12 +67,12 @@
     return b
   })
   const extraButtons=extras.map(({id,name})=>{
-    const b=option($('#extras'),name,()=>save({extras:Little.toggle(s.extras,id)},true))
+    const b=option($('#extras'),name,()=>save({extras:CatFriend.toggle(s.extras,id)},true))
     b.dataset.item=id
     thumb(b,'item',id)
     return b
   })
-  const plushButtons=Little.plushColors.map(look=>{
+  const plushButtons=CatFriend.plushColors.map(look=>{
     const b=option($('#plushLooks'),look.name,()=>save(look,true))
     thumb(b,'preset',look.coat,look)
     b.append(look.name)
@@ -83,7 +83,7 @@
   $('#restore').onclick=()=>{save({...defaultLook,style:'plush',texture:true},true);toast('Visual original restaurado')}
   $('#shuffle').onclick=()=>{
     const i=(s.coat+1+Math.floor(Math.random()*(coats.length-1)))%coats.length
-    const extrasActive=extras.filter(({id})=>(s.style==='plush'||!['sprout','phones','pocket'].includes(id))&&Math.random()<.36).reduce((a,e)=>Little.toggle(a,e.id),[])
+    const extrasActive=extras.filter(({id})=>(s.style==='plush'||!['sprout','phones','pocket'].includes(id))&&Math.random()<.36).reduce((a,e)=>CatFriend.toggle(a,e.id),[])
     save({...selectCoat(i),...presets[Math.floor(Math.random()*presets.length)],extras:extrasActive},true)
   }
   const flakes=$('#flakes')
@@ -108,7 +108,7 @@
     clearTimeout(savedTimer)
     savedTimer=setTimeout(()=>{status.textContent=''},1700)
   }
-  Little.didSave=didSave
+  CatFriend.didSave=didSave
   function openPanel(page){
     if(dialog.open)dialog.close()
     currentTab=page
@@ -128,7 +128,7 @@
     $('.stage').classList.toggle('show-settings',page==='settings')
     renderUI()
   }
-  Little.openPanel=openPanel
+  CatFriend.openPanel=openPanel
   tabs.forEach((el,i)=>{
     el.onclick=()=>openPanel(el.id.slice(4))
     el.onkeydown=e=>{
@@ -140,17 +140,17 @@
   $('#editColors').onclick=()=>{openPanel('colors');$('#back-look').focus({preventScroll:true})}
   $('#back-look').onclick=()=>{openPanel('look');$('#editColors').focus({preventScroll:true})}
   $('#resetMotion').onclick=()=>{
-    save(Little.motionDefaults)
-    Little.perform('type')
+    save(CatFriend.motionDefaults)
+    CatFriend.perform('type')
     toast('Movimento original restaurado')
   }
   demoButtons.forEach(button=>{
     button.onclick=()=>{
       const waking=button.dataset.demo==='nap'&&(m.manualNap||m.sleep>.5)
-      Little.perform(waking?'wake':button.dataset.demo)
+      CatFriend.perform(waking?'wake':button.dataset.demo)
     }
   })
-  Little.updateActions=pose=>{
+  CatFriend.updateActions=pose=>{
     const sleeping=pose.manualNap||pose.sleep>.5
     const name=pose.demo?.name||(sleeping?'nap':'')
     if(name===lastAction)return
@@ -162,24 +162,24 @@
   }
   function drawMood(el,index){
     const ctx=el.querySelector('canvas').getContext('2d')
-    const shirt=index===0?Little.plushColors[1]:index===1?coats[0]:Little.plushColors[3]
+    const shirt=index===0?CatFriend.plushColors[1]:index===1?coats[0]:CatFriend.plushColors[3]
     const pose={gaze:{x:0,y:0,near:0},closed:index===1?0:1,pat:index===2?1:0,sleep:index===0?1:0}
     ctx.save();ctx.translate(89,73);ctx.scale(.48,.48);ctx.rotate([-.13,.08,-.1][index])
     ctx.lineCap='round';ctx.lineJoin='round'
-    Little.plush.portrait(ctx,{pattern:index===1?'tabby':'plain',...shirt},pose,true)
+    CatFriend.plush.portrait(ctx,{pattern:index===1?'tabby':'plain',...shirt},pose,true)
     ctx.restore()
   }
   moodButtons.forEach((button,i)=>{
-    button.setAttribute('aria-label',Little.moods[i].name)
+    button.setAttribute('aria-label',CatFriend.moods[i].name)
     drawMood(button,i)
     button.onclick=()=>{
-      const {name,...values}=Little.moods[i]
+      const {name,...values}=CatFriend.moods[i]
       save(values)
-      Little.perform(i===0?'stretch':i===1?'wave':'tickle')
+      CatFriend.perform(i===0?'stretch':i===1?'wave':'tickle')
     }
   })
   function renderMotion(){
-    const index=Little.moods.findIndex(p=>moodKeys.every(key=>p[key]===s[key]))
+    const index=CatFriend.moods.findIndex(p=>moodKeys.every(key=>p[key]===s[key]))
     $('#customMood').hidden=index!==-1
     moodButtons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
     for(const key of outputs){
@@ -207,7 +207,7 @@
     $('#close').focus({preventScroll:true})
     renderUI()
   }
-  Little.openModal=openModal
+  CatFriend.openModal=openModal
   all('[data-modal]').forEach(b=>b.onclick=()=>openModal(b.dataset.modal))
   $('#close').onclick=()=>dialog.close()
   dialog.addEventListener('click',e=>{
@@ -216,7 +216,7 @@
   })
   $('#nap').onclick=()=>{
     dialog.close()
-    Little.nap()
+    CatFriend.nap()
   }
   $('#center').onclick=()=>post('center')
   all('[data-setting]').forEach(el=>{
@@ -237,8 +237,8 @@
     }
     if(el.type==='range')el.onchange=()=>{
       save({[key]:Number(el.value)})
-      if(key==='lift'||key==='tempo')Little.perform('type')
-      if(key==='kick')Little.perform('tickle')
+      if(key==='lift'||key==='tempo')CatFriend.perform('type')
+      if(key==='kick')CatFriend.perform('tickle')
     }
   })
   const colorInputs=colorKeys.map((key,i)=>{
@@ -293,9 +293,9 @@
   function renderUI(){
     flakes.hidden=!s.extras.includes('snow')
     const custom=colorKeys.slice(0,4).some(k=>s[k]!==coats[s.coat][k])
-    const selected=Little.plushColors.findIndex(look=>s.coat===look.coat&&colorKeys.slice(0,4).every(k=>s[k]===look[k]))
-    $('#breed').textContent=selected>=0?Little.plushColors[selected].name:custom?'Personalizada':coats[s.coat].name
-    plushButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===selected&&s.style==='plush'&&s.extras.includes(Little.plushColors[i].extras[0])))
+    const selected=CatFriend.plushColors.findIndex(look=>s.coat===look.coat&&colorKeys.slice(0,4).every(k=>s[k]===look[k]))
+    $('#breed').textContent=selected>=0?CatFriend.plushColors[selected].name:custom?'Personalizada':coats[s.coat].name
+    plushButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===selected&&s.style==='plush'&&s.extras.includes(CatFriend.plushColors[i].extras[0])))
     const plush=s.style==='plush'
     const holder=plush?$('#extras'):accessoryHeading
     if(clearButton.parentElement!==holder)holder.append(clearButton)
@@ -311,7 +311,7 @@
       b.hidden=s.style!=='plush'&&['sprout','phones','pocket'].includes(extras[i].id)
       b.setAttribute('aria-pressed',s.extras.includes(extras[i].id))
     })
-    palette($('#chips'),Little.plushColors.map(p=>p.fur))
+    palette($('#chips'),CatFriend.plushColors.map(p=>p.fur))
     all('[data-setting]').forEach(el=>{
       if(el.type==='checkbox')el.checked=s[el.dataset.setting]
       else el.value=s[el.dataset.setting]
@@ -323,7 +323,7 @@
       renderProfiles()
     }
   }
-  Little.renderUI=renderUI
+  CatFriend.renderUI=renderUI
   openPanel('motion')
   post('ready')
 })()

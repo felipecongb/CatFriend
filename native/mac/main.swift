@@ -42,6 +42,18 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         guard pet == nil else {return}
         #if SMOKE
         print("Iniciando a janela de teste"); fflush(stdout)
+        #else
+        // Import the old local appearance once. Input monitoring is opt-in for the new app.
+        if store.data(forKey: "appearance") == nil,
+           let previous = store.persistentDomain(forName: "com.aeres.little"),
+           let data = previous["appearance"] as? Data,
+           var look = try? JSONSerialization.jsonObject(with: data) as? [String:Any] {
+            look["input"] = false
+            if let imported = try? JSONSerialization.data(withJSONObject: look) {
+                store.set(imported, forKey:"appearance")
+                if let point = previous["origin"] as? String {store.set(point,forKey:"origin")}
+            }
+        }
         #endif
         if let data = store.data(forKey: "appearance"), let value = try? JSONSerialization.jsonObject(with: data) as? [String:Any] { prefs = value }
         if let data = try? Data(contentsOf: base.appendingPathComponent("positions.json")) {
@@ -54,8 +66,8 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         cat.hidesOnDeactivate = false
         cat.isReleasedWhenClosed = false
         cat.collectionBehavior = [.canJoinAllSpaces,.fullScreenAuxiliary,.stationary,.ignoresCycle]
-        cat.title = "Aeres Little – Gato"
-        controls.title = "Aeres Little – Painel do gato"
+        cat.title = "CatFriend – Gato"
+        controls.title = "CatFriend – Painel do gato"
         controls.backgroundColor = NSColor(calibratedRed: 0.98, green: 0.97, blue: 0.95, alpha: 1)
         controls.minSize = NSSize(width: 390, height: 500)
         controls.isReleasedWhenClosed = false
@@ -64,8 +76,8 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         pet = browser(in: cat, mode: "pet")
         panel = browser(in: controls, mode: "panel")
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName:"pawprint.fill",accessibilityDescription:"Aeres Little")
-        status.button?.toolTip = "Aeres Little"
+        status.button?.image = NSImage(systemSymbolName:"pawprint.fill",accessibilityDescription:"CatFriend")
+        status.button?.toolTip = "CatFriend"
         tray.delegate = self
         status.menu = tray
         addMenus()
@@ -92,7 +104,7 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         #if SMOKE
         cfg.userContentController.addUserScript(WKUserScript(source:"window.addEventListener('error',e=>window.smokeError=[e.message,e.lineno,e.colno,e.filename]);",injectionTime:.atDocumentStart,forMainFrameOnly:true))
         #endif
-        cfg.userContentController.add(self, name: "little")
+        cfg.userContentController.add(self, name: "catfriend")
         let web = PetView(frame: window.contentView!.bounds, configuration: cfg)
         web.navigationDelegate = self
         web.setValue(false, forKey:"drawsBackground")
@@ -234,7 +246,7 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         let app = main.addItem(withTitle:"",action:nil,keyEquivalent:"")
         app.submenu = NSMenu()
         app.submenu?.addItem(withTitle:"Fechar painel",action:#selector(hidePanel),keyEquivalent:"w").target=self
-        app.submenu?.addItem(withTitle:"Encerrar Aeres Little", action:#selector(NSApplication.terminate(_:)), keyEquivalent:"q")
+        app.submenu?.addItem(withTitle:"Encerrar CatFriend", action:#selector(NSApplication.terminate(_:)), keyEquivalent:"q")
         let edit = main.addItem(withTitle:"Editar",action:nil,keyEquivalent:"")
         edit.submenu=NSMenu(title:"Editar")
         for (title,action,key) in [("Recortar","cut:","x"),("Copiar","copy:","c"),("Colar","paste:","v"),("Selecionar tudo","selectAll:","a")] {
@@ -260,7 +272,7 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         add("Passar cliques     ⌘⌥L",#selector(toggleLock),locked)
         add("Abrir ao iniciar sessão",#selector(toggleStartup),SMAppService.mainApp.status == .enabled)
         menu.addItem(.separator())
-        add("Encerrar Aeres Little",#selector(quitApp))
+        add("Encerrar CatFriend",#selector(quitApp))
     }
     @objc private func toggleStartup(){
         do {
@@ -303,7 +315,7 @@ final class Companion: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         }
     }
     private func reportAccess(){
-        send(panel,"permission",denied ? "Autorize Aeres Little em Privacidade e Segurança → Monitoração de Entrada e reabra o app." : "")
+        send(panel,"permission",denied ? "Autorize CatFriend em Privacidade e Segurança → Monitoração de Entrada e reabra o app." : "")
     }
     private func checkAccess(){
         lastPermissionCheck=Date()

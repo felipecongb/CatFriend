@@ -1,7 +1,7 @@
 {
-  "title": "Aeres Little",
+  "title": "CatFriend",
   "format": "UDZO",
-  "icon": "dist/Aeres Little.app/Contents/Resources/Little.icns",
+  "icon": "dist/CatFriend.app/Contents/Resources/CatFriend.icns",
   "background": ".build/install.png",
   "icon-size": 108,
   "window": {
@@ -9,7 +9,7 @@
     "size": { "width": 640, "height": 382 }
   },
   "contents": [
-    { "x": 158, "y": 229, "type": "file", "path": "dist/Aeres Little.app" },
+    { "x": 158, "y": 229, "type": "file", "path": "dist/CatFriend.app" },
     { "x": 482, "y": 229, "type": "link", "path": "/Applications", "name": "Applications" }
   ]
 }

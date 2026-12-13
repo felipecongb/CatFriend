@@ -65,7 +65,7 @@
     }
     return canvas
   }
-  Little.fur=(c,kind,x,y,w,h,amount=1)=>{
+  CatFriend.fur=(c,kind,x,y,w,h,amount=1)=>{
     if(!amount)return
     if(!cache.has(kind))cache.set(kind,generate(kind))
     const alpha=c.globalAlpha

@@ -1,5 +1,5 @@
 // All activity is transient. Only the explicit appearance and behaviour fields below are saved.
-globalThis.Little = (() => {
+globalThis.CatFriend = (() => {
   const coats = [
     ['Laranja',     '#ff9844','#e96224','#fff3de','#88572c','tabby'],
     ['Frajola',     '#41404d','#272532','#fff9eb','#a1b55b','tux'],

@@ -11,7 +11,7 @@ globalThis.OffscreenCanvas=Canvas
 globalThis.Path2D=Path2D
 GlobalFonts.registerFromPath('app/fonts/nunito.woff2','Nunito')
 mkdirSync('dist',{recursive:true})
-const {Motion,painter,settings,plushColors}=Little
+const {Motion,painter,settings,plushColors}=CatFriend
 // Contact sheet at the size of a desktop companion.
 const sheet=createCanvas(1520,327),ctx=sheet.getContext('2d')
 ctx.fillStyle='#f8f7f5';ctx.fillRect(0,0,1520,327)
@@ -24,14 +24,14 @@ plushColors.forEach((preset,i)=>{
 writeFileSync('dist/Cores.png',sheet.toBuffer('image/png'))
 const width=800,height=720,rate=60,frames=rate*22
 const canvas=createCanvas(width,height),c=canvas.getContext('2d')
-const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','rawvideo','-s',width+'x'+height,'-r',String(rate),'-pix_fmt','rgba','-i','-','-an','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','dist/Aeres-Little.mp4'],{stdio:['pipe','inherit','inherit']})
+const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','rawvideo','-s',width+'x'+height,'-r',String(rate),'-pix_fmt','rgba','-i','-','-an','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','dist/CatFriend.mp4'],{stdio:['pipe','inherit','inherit']})
 const finished=once(ff,'close')
 const gradient=c.createRadialGradient(385,310,45,400,360,557)
 gradient.addColorStop(0,'#fffefd');gradient.addColorStop(1,'#f5f3f0')
 // Keep a single coat, camera and scale throughout the performance so the
 // weight transfer is visible across changes of action.
 const m=new Motion(),art=painter(c)
-const s=settings({...Little.presets[1],extras:['pocket','collar','bell'],keyHints:false})
+const s=settings({...CatFriend.presets[1],extras:['pocket','collar','bell'],keyHints:false})
 const events=new Map([
   [17,'wave'], [175,'wash'], [342,'knead'], [580,'tickle'],
   [733,'type'], [1040,'stretch'], [1188,'nap']

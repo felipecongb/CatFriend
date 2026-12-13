@@ -1,21 +1,53 @@
-MIT License
+CatFriend — Licença de uso não comercial 1.0
 
-Copyright (c) 2026 Felipe Consalter
+Copyright © 2026 Felipe Consalter
+https://github.com/felipecongb/CatFriend
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Abrangência
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Esta licença cobre o código, os executáveis, a documentação, os desenhos, os
+ícones e as animações originais do CatFriend que o titular distribui sob estes
+termos. Os componentes de terceiros mantêm suas próprias licenças.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Permissões
+
+O titular concede a qualquer pessoa uma licença gratuita, mundial e não
+exclusiva para usar, estudar, executar, copiar, modificar e compartilhar a
+obra, inclusive em versões modificadas, exclusivamente para fins não
+comerciais. Você pode manter uma cópia pública do código e distribuir
+gratuitamente suas adaptações nas condições abaixo.
+
+3. Proibição de comercialização
+
+Esta licença não autoriza o uso comercial da obra, de parte dela ou de suas
+adaptações. Sem autorização prévia e expressa por escrito do titular, fica
+proibido, entre outros usos comerciais,
+
+  a) vender, revender, alugar, sublicenciar comercialmente ou cobrar pelo
+     acesso, pelo download, pela instalação ou pela distribuição da obra,
+  b) incluir a obra em produtos, pacotes, assinaturas ou serviços pagos,
+  c) explorar comercialmente o personagem, suas imagens ou animações, inclusive
+     em mercadorias, publicidade ou serviços financiados por anúncios, e
+  d) utilizar a obra ou uma adaptação como parte de uma oferta comercial,
+     mesmo que o acesso à obra seja gratuito.
+
+4. Compartilhamento
+
+Ao distribuir uma cópia ou adaptação, mantenha este aviso de autoria, inclua
+a íntegra desta licença, preserve os avisos de terceiros e identifique suas
+alterações. Distribua a obra e suas adaptações gratuitamente sob estes mesmos
+termos. Não apresente uma versão modificada como oficial ou endossada pelo
+titular sem autorização.
+
+5. Outros direitos
+
+O titular reserva os direitos que não concedeu expressamente. Esta licença
+não limita as exceções legais aplicáveis nem substitui as permissões concedidas
+em versões já distribuídas sob outra licença. A versão 1.3.0 foi publicada
+sob a licença MIT e mantém os termos daquela versão.
+
+6. Garantias e responsabilidade
+
+A obra é fornecida no estado em que se encontra, sem garantias. Nos limites
+permitidos pela legislação aplicável, o titular não responde por danos
+decorrentes do uso da obra ou da impossibilidade de usá-la.
